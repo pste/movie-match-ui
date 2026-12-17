@@ -16,15 +16,16 @@ npm run dev            # http://localhost:5173, /api inoltrato all'API su :8000
 ```
 src/
 ├── pages/          Home "/" (estrazione + film candidati), Watched "/visti" (tabella dei visti),
-│                   Users "/utenti" (aggiunta, rinomina, eliminazione);
+│                   Users "/utenti" (aggiunta, rinomina, eliminazione),
+│                   Sources "/sources" (piattaforme streaming accese o spente);
 │                   il menu nell'header si costruisce dalle rotte con meta.title
 ├── components/     DrawPanel, MovieList (da vedere), WatchedTable (scelti), MovieRow, MovieCard,
 │                   ImdbSearchDialog (aggiunta: ricerca su IMDb), MovieDialog (genere e note),
 │                   ImdbLink,
 │                   MoviePoster, AppHeader
 ├── composables/    usePolling (aggiornamento periodico), useFormat, useTheme,
-│                   useMovieActions (visto/da vedere, elimina con conferma)
-├── stores/         movies, errors, loading
+│                   useMovieActions (visto/da vedere, elimina con conferma), usePlatformLogos
+├── stores/         movies, users, sources, errors, loading
 └── plugins/        registerPlugins: pinia, router, api, PrimeVue, toast, confirm
 ```
 

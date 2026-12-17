@@ -2,35 +2,17 @@
 import { ref, computed, watch } from 'vue';
 import { useToast } from 'primevue/usetoast';
 import { api } from '@/plugins/api';
-import crunchyrollLogo from '@/assets/platforms/crunchyroll.webp';
-import disneyplusLogo from '@/assets/platforms/disneyplus.webp';
-import hbomaxLogo from '@/assets/platforms/hbomax.webp';
-import netflixLogo from '@/assets/platforms/netflix.webp';
-import primevideoLogo from '@/assets/platforms/primevideo.webp';
+import usePlatformLogos from '@/composables/usePlatformLogos';
 
 // I loghi delle piattaforme (Netflix, Disney+...) su cui il film e'
 // in abbonamento adesso: il clic copia il link al film. L'API li chiede a IMDb a ogni
 // estrazione, senza salvarli: cambiano di continuo. Quali piattaforme lo
-// decide l'API (PLATFORMS in movie-match-api/src/imdb.js): qui non si elencano.
+// decide l'API (le fonti accese nella pagina Sources): qui non si elencano.
 const props = defineProps({
     imdbId: { type: String, required: true },
 });
 
-// I loghi nostri, gia' 5:2, per nome (lo stesso di PLATFORMS nell'API): quelli
-// di IMDb sono 16:9 e ritagliati vengono male. Per una piattaforma senza logo
-// qui si usa quello di IMDb (logo_url).
-const LOCAL_LOGOS = {
-    'Netflix': netflixLogo,
-    'Disney+': disneyplusLogo,
-    'Prime Video': primevideoLogo,
-    'Crunchyroll': crunchyrollLogo,
-    'HBO Max': hbomaxLogo,
-};
-
-function logoUrl(platform) {
-    return LOCAL_LOGOS[platform.name] ?? platform.logo_url;
-}
-
+const { logoUrl } = usePlatformLogos();
 const toast = useToast();
 
 // Il link va negli appunti, non si apre. navigator.clipboard esiste solo in
@@ -59,7 +41,7 @@ const fallbackTooltip = computed(() => {
     if (status.value === 'error') {
         return 'IMDb non risponde: piattaforme non disponibili';
     }
-    return 'Non trovato sulle piattaforme in lista';
+    return 'Non trovato sulle piattaforme attive';
 });
 
 // quiet: se IMDb non risponde basta il fallback, non serve un toast.
