@@ -4,6 +4,7 @@ import { useToast } from 'primevue/usetoast';
 import { api } from '@/plugins/api';
 import crunchyrollLogo from '@/assets/platforms/crunchyroll.webp';
 import disneyplusLogo from '@/assets/platforms/disneyplus.webp';
+import hbomaxLogo from '@/assets/platforms/hbomax.webp';
 import netflixLogo from '@/assets/platforms/netflix.webp';
 import primevideoLogo from '@/assets/platforms/primevideo.webp';
 
@@ -23,6 +24,7 @@ const LOCAL_LOGOS = {
     'Disney+': disneyplusLogo,
     'Prime Video': primevideoLogo,
     'Crunchyroll': crunchyrollLogo,
+    'HBO Max': hbomaxLogo,
 };
 
 function logoUrl(platform) {
